@@ -1,0 +1,10 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: s4-cost-center-agent
+  version: 1.0.0
+  description: Simple AI agent that reads the top 5 cost centers from SAP S/4HANA
+
+assets:
+  - ref: ./assets/cost-center-reader-agent/asset.yaml

@@ -1,0 +1,114 @@
+{
+  "servers": {
+    "ce-costcenter": {
+      "mcp_server_name": "ce-costcenter",
+      "description": "UMS-registered MCP server for SAP S/4HANA Cost Center (CE_COSTCENTER_0001_MCP:v2)",
+      "tools": {
+        "list_a_costcenter": {
+          "description": "Retrieve a list of entities from the A_CostCenter_2 collection in the sap_self service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties.",
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "filter": {
+                "type": "string",
+                "description": "OData $filter expression"
+              },
+              "select": {
+                "type": "string",
+                "description": "OData $select query option. Comma-separated list of property names."
+              },
+              "orderby": {
+                "type": "string",
+                "description": "OData $orderby query option."
+              },
+              "top": {
+                "type": "integer",
+                "description": "OData $top query option. Maximum number of entities to return.",
+                "minimum": 0
+              },
+              "skip": {
+                "type": "integer",
+                "description": "OData $skip query option for pagination.",
+                "minimum": 0
+              },
+              "expand": {
+                "type": "string",
+                "description": "OData $expand query option."
+              },
+              "count": {
+                "type": "boolean",
+                "description": "OData $count query option."
+              }
+            }
+          },
+          "mock_response": {
+            "value": [
+              {
+                "ControllingArea": "A000",
+                "CostCenter": "1000",
+                "CostCenterName": "Corporate IT",
+                "CostCenterDescription": "Corporate Information Technology Department",
+                "CompanyCode": "1000",
+                "CostCenterCurrency": "USD",
+                "ValidityStartDate": "2020-01-01",
+                "ValidityEndDate": "9999-12-31"
+              },
+              {
+                "ControllingArea": "A000",
+                "CostCenter": "1100",
+                "CostCenterName": "Finance & Accounting",
+                "CostCenterDescription": "Finance and Accounting Department",
+                "CompanyCode": "1000",
+                "CostCenterCurrency": "USD",
+                "ValidityStartDate": "2020-01-01",
+                "ValidityEndDate": "9999-12-31"
+              },
+              {
+                "ControllingArea": "A000",
+                "CostCenter": "1200",
+                "CostCenterName": "Human Resources",
+                "CostCenterDescription": "Human Resources Department",
+                "CompanyCode": "1000",
+                "CostCenterCurrency": "USD",
+                "ValidityStartDate": "2020-01-01",
+                "ValidityEndDate": "9999-12-31"
+              },
+              {
+                "ControllingArea": "A000",
+                "CostCenter": "2000",
+                "CostCenterName": "Manufacturing",
+                "CostCenterDescription": "Main Manufacturing Operations",
+                "CompanyCode": "1000",
+                "CostCenterCurrency": "USD",
+                "ValidityStartDate": "2020-01-01",
+                "ValidityEndDate": "9999-12-31"
+              },
+              {
+                "ControllingArea": "A000",
+                "CostCenter": "3000",
+                "CostCenterName": "Sales & Distribution",
+                "CostCenterDescription": "Sales and Distribution Department",
+                "CompanyCode": "1000",
+                "CostCenterCurrency": "USD",
+                "ValidityStartDate": "2020-01-01",
+                "ValidityEndDate": "9999-12-31"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "cost-center-reader-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 1,
+    "total_tools": 1,
+    "generated_from": ["mcp-spec-ce-costcenter-list_a_costcenter.json"],
+    "generation_date": "2026-05-03"
+  }
+}

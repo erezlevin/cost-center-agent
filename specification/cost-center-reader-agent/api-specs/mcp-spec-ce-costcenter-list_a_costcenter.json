@@ -1,0 +1,76 @@
+{
+  "mcp_server_ord_id": "sap.s4:apiResource:CE_COSTCENTER_0001_MCP:v2",
+  "tool": {
+    "name": "list_a_costcenter",
+    "title": "list_a_costcenter",
+    "description": "Retrieve a list of entities from the A_CostCenter_2 collection in the sap_self service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "filter": {
+          "title": "filter",
+          "description": "OData $filter expression to return only entities matching specific criteria.",
+          "type": "string"
+        },
+        "select": {
+          "title": "select",
+          "description": "OData $select query option. Comma-separated list of property names.",
+          "type": "string"
+        },
+        "orderby": {
+          "title": "orderby",
+          "description": "OData $orderby query option.",
+          "type": "string"
+        },
+        "top": {
+          "title": "top",
+          "description": "OData $top query option. Maximum number of entities to return.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "skip": {
+          "title": "skip",
+          "description": "OData $skip query option for pagination.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "expand": {
+          "title": "expand",
+          "description": "OData $expand query option.",
+          "type": "string"
+        },
+        "count": {
+          "title": "count",
+          "description": "OData $count query option.",
+          "type": "boolean"
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ControllingArea": { "type": "string", "description": "Controlling area key (max 4 chars)" },
+              "CostCenter": { "type": "string", "description": "Cost center key (max 10 chars)" },
+              "CostCenterName": { "type": "string", "description": "Short name of cost center (max 20 chars)" },
+              "CostCenterDescription": { "type": "string", "description": "Description of cost center (max 40 chars)" },
+              "ValidityStartDate": { "type": ["string", "null"], "description": "Validity start date" },
+              "ValidityEndDate": { "type": "string", "description": "Validity end date" },
+              "CompanyCode": { "type": "string", "description": "Company code (max 4 chars)" },
+              "CostCenterCategory": { "type": "string", "description": "Cost center category (max 1 char)" },
+              "CostCtrResponsiblePersonName": { "type": "string", "description": "Responsible person name" },
+              "CostCenterCurrency": { "type": "string", "description": "Cost center currency (max 3 chars)" },
+              "ProfitCenter": { "type": "string", "description": "Profit center (max 10 chars)" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
